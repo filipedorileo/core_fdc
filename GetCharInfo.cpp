@@ -1,0 +1,13 @@
+#include "cServer.h"
+#include "Basedef.h"
+ 
+bool CUser::GetCharInfo(PacketHeader *Header)
+{
+	p802 *p = (p802*)(Header);
+
+	STRUCT_CHARINFO *charInfo = &pMob[clientId].Mobs;
+	pMob[clientId].Mobs = p->Mob;
+
+	Log(clientId, LOG_INGAME, "Recebido informação do personagem completa.");
+	return true;
+}
